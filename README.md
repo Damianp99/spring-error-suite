@@ -22,7 +22,7 @@ The handler resolves status and metadata from the catalog, renders RFC 9457 resp
 ./mvnw -B -Dgpg.skip=true verify
 ```
 
-Artifacts are currently `0.1.0-SNAPSHOT`. Install them into your local Maven repository from this reactor:
+Current release: `0.1.0` (distributed via GitHub Releases; not published to Maven Central). Install artifacts into your local Maven repository from this reactor:
 
 ```bash
 ./mvnw -B -Dgpg.skip=true install

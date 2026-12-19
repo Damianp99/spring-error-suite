@@ -20,7 +20,7 @@ Then depend on the local snapshot:
 <dependency>
     <groupId>it.dlpm</groupId>
     <artifactId>spring-rest-error-handler</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
 </dependency>
 ```
 

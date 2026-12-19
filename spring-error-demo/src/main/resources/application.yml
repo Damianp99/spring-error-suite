@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: spring-error-demo
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+error-catalog:
+  enabled: true
+  use-defaults: true
+
+error-observability:
+  enabled: true
+  metric-name: app.errors.total

@@ -34,6 +34,33 @@ Run the demo app:
 ./mvnw -pl spring-error-demo spring-boot:run
 ```
 
+## Example error response
+
+Start the demo, then ask for an order that does not exist:
+
+```bash
+curl -i http://localhost:8080/api/orders/ORD-404
+```
+
+The demo replies with HTTP 404 and `Content-Type: application/problem+json`. This is the body returned by `spring-error-demo` 0.1.0:
+
+```json
+{
+  "type": "business.resource.not-found",
+  "title": "Resource not found",
+  "status": 404,
+  "detail": "Order 'ORD-404' was not found",
+  "instance": "/api/orders/ORD-404",
+  "code": "business.resource.not-found",
+  "timestamp": "2026-12-28T11:22:04.045048769+01:00",
+  "path": "/api/orders/ORD-404",
+  "severity": "MEDIUM",
+  "retryable": false
+}
+```
+
+`type`, `title`, `status`, `detail` and `instance` are the standard RFC 9457 members. `code`, `timestamp`, `path`, `severity` and `retryable` are extensions added by the suite: `code` is the catalog error code, and `severity` and `retryable` come from the matching catalog entry. `timestamp` is generated when the request is handled, so it changes on every call.
+
 ## Modules
 
 | Module | Role |
